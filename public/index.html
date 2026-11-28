@@ -310,12 +310,12 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
   .hero .container{display:grid;grid-template-columns:minmax(0,1fr);row-gap:5px;justify-items:center;text-align:center;
     grid-template-areas:"photo" "brand" "badge" "lead" "note" "meta" "form"}
   .topbar,.hero-grid,.hero-copy{display:contents}
-  .hero-photo{grid-area:photo;order:0;width:min(58vw,250px);max-width:none;margin:0}
+  .hero-photo{grid-area:photo;order:0;width:min(53vw,235px);max-width:none;margin:0}
   .hero-photo img{width:100%;margin:0;transform:none}
   .brand{grid-area:brand;flex-direction:row;gap:10px;text-align:left;margin-top:-4px}
-  .brand .logo{padding:6px 12px}
-  .brand .logo span{font-size:1.02rem}
-  .brand .tag{border-left:1.5px solid rgba(255,255,255,.6);padding-left:10px;font-size:.72rem}
+  .brand .logo{padding:8px 16px}
+  .brand .logo span{font-size:clamp(1.2rem,6vw,1.5rem)}
+  .brand .tag{border-left:1.5px solid rgba(255,255,255,.6);padding-left:10px;font-size:clamp(.64rem,3vw,.72rem);white-space:nowrap}
   .badge-live{grid-area:badge;font-size:.66rem;padding:5px 12px;gap:6px;line-height:1.2}
   .badge-live svg{width:14px;height:14px}
   /* título redundante com a logo: some da tela, mas continua no HTML para Google e leitores de tela */
