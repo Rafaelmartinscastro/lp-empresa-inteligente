@@ -1,0 +1,15 @@
+{
+  "name": "empresa-inteligente-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de captura e página de obrigado do webinário Empresa Inteligente",
+  "scripts": {
+    "start": "serve . --no-port-switching -l tcp://0.0.0.0:${PORT:-3000}"
+  },
+  "dependencies": {
+    "serve": "14.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

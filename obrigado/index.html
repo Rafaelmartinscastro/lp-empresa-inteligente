@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inscrição quase concluída | Empresa Inteligente</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Faltam 2 passos para confirmar sua inscrição no webinário Empresa Inteligente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+
+<!-- ================= CONFIGURAÇÃO =================
+  WHATSAPP_GROUP_URL ........... link de convite do grupo (https://chat.whatsapp.com/...)
+  FB_PIXEL_ID .................. ID do Pixel do Facebook (Meta), só números
+  GOOGLE_ADS_ID ................ ID da conta Google Ads (AW-XXXXXXXXX)
+  GOOGLE_ADS_CONVERSION_LABEL .. rótulo da conversão de inscrição (preencha na versão para Google Ads)
+  WEBINAR_START ................ data e hora de início (horário de Brasília = -03:00)
+-->
+<script>
+window.PAGE_CONFIG = {
+  WHATSAPP_GROUP_URL: "https://chat.whatsapp.com/SEU-LINK-AQUI",
+  FB_PIXEL_ID: "",
+  GOOGLE_ADS_ID: "",
+  GOOGLE_ADS_CONVERSION_LABEL: "",
+  WEBINAR_START: "2026-12-17T20:00:00-03:00"
+};
+</script>
+
+<!-- Pixel do Facebook + Google Ads (só carregam quando os IDs estão preenchidos) -->
+<script>
+(function (c) {
+  if (c.FB_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', c.FB_PIXEL_ID);
+    fbq('track', 'PageView');
+    fbq('track', 'Lead');                       /* inscrição concluída */
+  }
+  if (c.GOOGLE_ADS_ID) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.GOOGLE_ADS_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', c.GOOGLE_ADS_ID);
+    if (c.GOOGLE_ADS_CONVERSION_LABEL) {         /* snippet de conversão do Google Ads */
+      gtag('event', 'conversion', { send_to: c.GOOGLE_ADS_ID + '/' + c.GOOGLE_ADS_CONVERSION_LABEL });
+    }
+  }
+})(window.PAGE_CONFIG);
+</script>
+
+<style>
+:root{
+  --bg:#060818;
+  --card:rgba(18,20,58,.72);
+  --card-border:rgba(139,92,246,.45);
+  --violet:#a855f7;
+  --purple:#7c3aed;
+  --magenta:#c026d3;
+  --blue:#3b82f6;
+  --wa:#25d366;
+  --wa-dark:#128c4a;
+  --text:#ffffff;
+  --muted:#c9cbe6;
+  --grad:linear-gradient(90deg,#c084fc 0%,#a855f7 45%,#7c3aed 100%);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.45;overflow-x:hidden;
+  background-image:
+    radial-gradient(800px 460px at 50% 0%,rgba(124,58,237,.30),transparent 70%),
+    radial-gradient(600px 400px at 100% 60%,rgba(59,130,246,.12),transparent 70%),
+    radial-gradient(600px 400px at 0% 90%,rgba(168,85,247,.14),transparent 70%);
+  min-height:100vh;display:flex;flex-direction:column;
+}
+.container{width:100%;max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{flex:1;padding:28px 0 40px}
+.accent{color:var(--violet)}
+
+/* Logo */
+.logo{display:inline-flex;flex-direction:column;line-height:.9;font-weight:900;font-style:italic;letter-spacing:-.5px;padding:8px 18px;position:relative}
+.logo::before{content:"";position:absolute;inset:0;border:2px solid var(--violet);border-radius:10px;transform:skewX(-14deg);box-shadow:0 0 18px rgba(168,85,247,.55),inset 0 0 12px rgba(168,85,247,.25)}
+.logo span{font-size:1.35rem}
+.logo span:last-child{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-wrap{display:flex;justify-content:center}
+
+/* Progresso */
+.progress{margin:22px auto 0;max-width:520px}
+.progress-bar{height:14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--card-border);overflow:hidden}
+.progress-bar span{display:block;height:100%;width:50%;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#c084fc);box-shadow:0 0 14px rgba(168,85,247,.7);animation:fill 1.2s ease-out}
+@keyframes fill{from{width:0}}
+.progress p{text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.progress p b{color:#fff}
+
+h1{text-align:center;font-weight:800;font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.15;margin:22px 0 22px;text-wrap:balance}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Passos */
+.steps{display:grid;gap:18px}
+.card{background:var(--card);border:1.5px solid var(--card-border);border-radius:16px;box-shadow:0 10px 40px rgba(20,10,60,.6),0 0 30px rgba(124,58,237,.22);backdrop-filter:blur(8px)}
+.step{padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:1.3rem;background:linear-gradient(145deg,#7c3aed,#a855f7);box-shadow:0 0 18px rgba(168,85,247,.55)}
+.step h2{font-size:1.15rem;font-weight:700;line-height:1.35}
+.step h2 b{color:var(--violet)}
+.step-1{border-color:rgba(37,211,102,.55);box-shadow:0 10px 40px rgba(20,10,60,.6),0 0 34px rgba(37,211,102,.18)}
+
+.btn-wa{
+  grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:12px;
+  text-decoration:none;color:#fff;font-weight:800;text-transform:uppercase;font-size:1.05rem;letter-spacing:.3px;
+  background:linear-gradient(180deg,#2ee673,var(--wa) 50%,#1fb85a);border-radius:12px;padding:18px 20px;
+  box-shadow:0 8px 28px rgba(37,211,102,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s,filter .15s,box-shadow .15s;animation:pulse 2.2s ease-in-out infinite;
+}
+.btn-wa:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 34px rgba(37,211,102,.6)}
+.btn-wa:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn-wa svg{width:28px;height:28px;flex:none}
+@keyframes pulse{0%,100%{box-shadow:0 8px 28px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.45)}50%{box-shadow:0 8px 28px rgba(37,211,102,.45),0 0 0 10px rgba(37,211,102,0)}}
+.hint{grid-column:1 / -1;text-align:center;font-size:.8rem;color:var(--muted);margin-top:-6px}
+
+.survey{grid-column:1 / -1;display:flex;gap:14px;align-items:flex-start;background:rgba(124,58,237,.14);border:1px dashed rgba(168,85,247,.55);border-radius:12px;padding:14px 16px;color:#e6e4f5;font-size:.95rem}
+.survey svg{width:30px;height:30px;color:#c4b5fd;flex:none;margin-top:2px}
+.survey small{display:block;margin-top:6px;color:var(--muted);font-size:.8rem}
+
+/* Contador */
+.countdown{margin-top:26px;padding:24px 20px;text-align:center}
+.countdown h3{font-size:.85rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#e879f9}
+.timer{display:flex;justify-content:center;gap:12px;margin:14px 0 12px}
+.unit{min-width:78px;padding:12px 6px;border-radius:12px;background:linear-gradient(160deg,rgba(91,33,182,.55),rgba(30,27,75,.8));border:1px solid var(--card-border)}
+.unit b{display:block;font-size:2.1rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.unit span{font-size:.7rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.when{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:.9rem;color:#e6e4f5}
+.when span{display:inline-flex;align-items:center;gap:6px}
+.when svg{width:18px;height:18px;color:#c4b5fd}
+.live-msg{font-size:1.1rem;font-weight:700;margin:14px 0 10px}
+
+/* Rodapé */
+footer{padding:22px 0 28px;border-top:1px solid rgba(139,92,246,.25)}
+.foot{display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-size:.82rem;color:#dcdaf0;max-width:1140px}
+.foot .logo span{font-size:1.05rem}
+.foot nav{display:flex}
+.foot nav a{color:inherit;text-decoration:none;padding:0 16px}
+.foot nav a:first-child{padding-left:0}
+.foot nav a + a{border-left:1px solid rgba(255,255,255,.35)}
+.foot nav a:hover{color:#fff;text-decoration:underline}
+.foot .copy{margin-left:auto}
+
+@media (max-width:600px){
+  main{padding:16px 0 32px}
+  .progress{margin-top:16px}
+  h1{margin:16px 0 16px}
+  .step{padding:18px 16px;gap:12px 14px}
+  .num{width:38px;height:38px;font-size:1.1rem}
+  .step h2{font-size:1rem}
+  .btn-wa{font-size:.88rem;padding:16px 14px;gap:10px;text-align:center;letter-spacing:0}
+  .btn-wa svg{width:24px;height:24px}
+  .survey{font-size:.88rem;padding:12px}
+  .survey > svg{display:none}
+  .timer{gap:8px}
+  .unit{min-width:0;flex:1;max-width:80px}
+  .unit b{font-size:1.7rem}
+  .foot{flex-direction:column;text-align:center;gap:12px}
+  .foot .copy{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn-wa,.progress-bar span{animation:none}
+}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="container">
+    <div class="logo-wrap"><a class="logo" href="../" aria-label="Empresa Inteligente — página inicial" style="text-decoration:none;color:inherit"><span>EMPRESA</span><span>INTELIGENTE</span></a></div>
+
+    <div class="progress" aria-label="Inscrição 50% concluída">
+      <div class="progress-bar"><span></span></div>
+      <p><b>50%</b> concluído</p>
+    </div>
+
+    <h1>Faltam <span class="grad">2 passos</span> para confirmar sua inscrição</h1>
+
+    <div class="steps">
+      <section class="card step step-1">
+        <div class="num">1</div>
+        <h2>Clique no botão abaixo e participe do <b>grupo de WhatsApp</b> para receber todas as informações de acesso:</h2>
+        <a class="btn-wa" id="btn-whatsapp" href="https://chat.whatsapp.com/SEU-LINK-AQUI" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.32-1.96 1.37-.5.05-.98.24-3.3-.69-2.8-1.1-4.56-3.98-4.7-4.16-.13-.18-1.12-1.49-1.12-2.85 0-1.35.71-2.02.96-2.29.25-.28.55-.34.73-.34l.53.01c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.92 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.16-.19.69-.8.88-1.08.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.89.28.14.46.21.53.32.07.12.07.66-.17 1.34z"/></svg>
+          <span>Participar do grupo de WhatsApp</span>
+        </a>
+        <p class="hint">É por lá que você recebe o link da aula ao vivo.</p>
+      </section>
+
+      <section class="card step">
+        <div class="num">2</div>
+        <h2>Acesse seu <b>e-mail</b> e responda a pesquisa que te enviamos.</h2>
+        <div class="survey">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <div>
+            O nosso objetivo é fazer com que você aproveite ao máximo esse evento! Queremos ouvir de você quais são suas principais dificuldades e necessidades para garantir que esse evento vai superar suas expectativas.
+            <small>Não encontrou o e-mail? Confira as abas Promoções e Spam.</small>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card countdown" aria-live="polite">
+      <h3 id="cd-title">O webinário começa em</h3>
+      <div class="timer" id="timer">
+        <div class="unit"><b id="cd-d">00</b><span>dias</span></div>
+        <div class="unit"><b id="cd-h">00</b><span>horas</span></div>
+        <div class="unit"><b id="cd-m">00</b><span>min</span></div>
+        <div class="unit"><b id="cd-s">00</b><span>seg</span></div>
+      </div>
+      <p class="live-msg" id="live-msg" hidden>A aula já começou! Entre no grupo de WhatsApp para acessar o link.</p>
+      <div class="when">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>17 de dezembro (quinta-feira)</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>20h (horário de Brasília)</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>100% online e gratuito</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container foot">
+    <div class="logo" aria-label="Empresa Inteligente"><span>EMPRESA</span><span>INTELIGENTE</span></div>
+    <nav>
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Termos de Uso</a>
+    </nav>
+    <p class="copy">© 2026 Empresa Inteligente. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function (c) {
+  /* Link do grupo */
+  var btn = document.getElementById('btn-whatsapp');
+  btn.href = c.WHATSAPP_GROUP_URL;
+  btn.addEventListener('click', function () {
+    if (window.fbq) fbq('trackCustom', 'EntrouGrupoWhatsApp');
+    if (window.gtag) gtag('event', 'click_whatsapp_group');
+  });
+
+  /* Contador regressivo */
+  var target = new Date(c.WEBINAR_START).getTime();
+  var el = { d: cd('d'), h: cd('h'), m: cd('m'), s: cd('s') };
+  function cd(k) { return document.getElementById('cd-' + k); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      document.getElementById('timer').hidden = true;
+      document.getElementById('cd-title').textContent = 'É hoje!';
+      document.getElementById('live-msg').hidden = false;
+      clearInterval(timer);
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    el.d.textContent = pad(Math.floor(s / 86400));
+    el.h.textContent = pad(Math.floor(s % 86400 / 3600));
+    el.m.textContent = pad(Math.floor(s % 3600 / 60));
+    el.s.textContent = pad(s % 60);
+  }
+  var timer = setInterval(tick, 1000);
+  tick();
+})(window.PAGE_CONFIG);
+</script>
+</body>
+</html>

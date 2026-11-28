@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empresa Inteligente — Webinário ao vivo e gratuito</title>
+<meta name="description" content="Descubra como ter mais controle e eficiência na gestão da sua empresa criando sistemas personalizados com Inteligência Artificial. Webinário ao vivo e gratuito — 17 de dezembro, 20h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<!-- Pixel do Facebook + Google Ads (preencha os IDs; só carregam quando preenchidos) -->
+<script>
+window.TRACKING = { FB_PIXEL_ID: "", GOOGLE_ADS_ID: "" };
+(function (c) {
+  if (c.FB_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', c.FB_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  if (c.GOOGLE_ADS_ID) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.GOOGLE_ADS_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', c.GOOGLE_ADS_ID);
+  }
+})(window.TRACKING);
+</script>
+<style>
+:root{
+  --bg:#060818;
+  --bg-2:#0a0d26;
+  --card:rgba(18,20,58,.72);
+  --card-border:rgba(139,92,246,.45);
+  --purple:#8b5cf6;
+  --purple-2:#7c3aed;
+  --violet:#a855f7;
+  --magenta:#c026d3;
+  --blue:#3b82f6;
+  --text:#ffffff;
+  --muted:#c9cbe6;
+  --grad:linear-gradient(90deg,#c084fc 0%,#a855f7 45%,#7c3aed 100%);
+  --btn:linear-gradient(90deg,#7c3aed 0%,#a855f7 100%);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.45;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 500px at 50% 0%,rgba(124,58,237,.28),transparent 70%),
+    radial-gradient(700px 400px at 100% 30%,rgba(59,130,246,.12),transparent 70%),
+    radial-gradient(700px 500px at 0% 75%,rgba(168,85,247,.14),transparent 70%);
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.accent{color:var(--violet)}
+section{position:relative}
+.divider{height:1px;max-width:1140px;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(139,92,246,.6),rgba(59,130,246,.6),transparent)}
+
+/* ---------- Logo ---------- */
+.logo{
+  display:inline-flex;flex-direction:column;line-height:.9;
+  font-weight:900;font-style:italic;letter-spacing:-.5px;
+  padding:10px 22px 10px 20px;position:relative;
+}
+.logo::before{
+  content:"";position:absolute;inset:0;border:2px solid var(--violet);border-radius:10px;
+  transform:skewX(-14deg);box-shadow:0 0 18px rgba(168,85,247,.55),inset 0 0 12px rgba(168,85,247,.25);
+}
+.logo span:first-child{color:#fff;font-size:1.65rem}
+.logo span:last-child{font-size:1.65rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo.lg span{font-size:2.3rem}
+.logo.sm span{font-size:1.35rem}
+
+/* ---------- Buttons / inputs ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:0;cursor:pointer;font-family:inherit;font-weight:700;text-transform:uppercase;
+  color:#fff;background:var(--btn);border-radius:10px;padding:16px 24px;font-size:1rem;letter-spacing:.3px;
+  box-shadow:0 8px 28px rgba(124,58,237,.55),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 34px rgba(168,85,247,.7)}
+.btn svg{width:20px;height:20px;flex:none}
+.field{
+  display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:0 16px;height:54px;
+  border:2px solid transparent;transition:border-color .15s;
+}
+.field:focus-within{border-color:var(--violet)}
+.field svg{width:22px;height:22px;color:#3b2a6b;flex:none}
+.field input{border:0;outline:0;font:inherit;font-size:.98rem;width:100%;color:#1b1340;background:transparent}
+.field input::placeholder{color:#55507a}
+.field.error{border-color:#ef4444}
+.form-msg{font-size:.85rem;min-height:1.1em;margin-top:6px}
+.form-msg.err{color:#fca5a5}
+.form-msg.ok{color:#86efac}
+
+/* ---------- Hero ---------- */
+.hero{padding:22px 0 26px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:26px}
+.brand .tag{border-left:2px solid rgba(255,255,255,.7);padding-left:18px;font-size:.95rem;color:#e6e6f5;line-height:1.3}
+.pill-exclusive{
+  display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;
+  border:1.5px solid var(--card-border);background:rgba(30,20,80,.55);font-weight:600;font-size:.95rem;line-height:1.25;
+  box-shadow:0 0 22px rgba(124,58,237,.3)
+}
+.pill-exclusive svg{width:28px;height:28px;color:#c4b5fd}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px 330px;column-gap:24px;gap:20px;align-items:center;margin-top:18px}
+.badge-live{
+  display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border-radius:999px;
+  border:1.5px solid var(--blue);background:rgba(30,40,110,.4);font-weight:700;font-size:.92rem;text-transform:uppercase;
+  box-shadow:0 0 16px rgba(59,130,246,.35)
+}
+.badge-live svg{width:20px;height:20px;color:#60a5fa}
+.badge-live b{color:var(--violet)}
+.nw{white-space:nowrap}
+.hero h1{font-weight:900;font-style:italic;line-height:.92;margin:16px 0 14px;letter-spacing:-1px}
+.hero h1 span{display:block;font-size:clamp(2.6rem,5.6vw,4rem)}
+.hero h1 span:last-child{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(168,85,247,.35))}
+.hero .lead{font-size:1.12rem;color:#eceaf8}
+.hero .lead strong{font-weight:800;color:#fff}
+.hero .note{border-left:3px solid var(--magenta);padding-left:16px;margin-top:12px;color:#e2e0f2;font-size:1.02rem}
+.meta{display:flex;flex-wrap:wrap;gap:0;margin-top:18px}
+.meta div{display:flex;align-items:center;gap:8px;padding:0 12px;white-space:nowrap;border-left:1px solid rgba(255,255,255,.35);font-size:.9rem;line-height:1.2}
+.meta div:first-child{padding-left:0;border-left:0}
+.meta svg{width:30px;height:30px;color:#c4b5fd;flex:none}
+.meta b{display:block;font-weight:700}
+.meta small{font-size:.75rem;color:var(--muted)}
+
+.hero-photo{position:relative;align-self:end;z-index:1}
+.hero-copy,.form-card{position:relative;z-index:2}
+.hero-photo::before{
+  content:"";position:absolute;inset:10% -10% 0;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.7),rgba(59,130,246,.25) 55%,transparent 72%);filter:blur(30px);z-index:0
+}
+.hero-photo img{position:relative;z-index:1;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent);mask-image:linear-gradient(to bottom,#000 85%,transparent)}
+
+.card{
+  background:var(--card);border:1.5px solid var(--card-border);border-radius:var(--radius);
+  box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 10px 40px rgba(20,10,60,.6),0 0 30px rgba(124,58,237,.25);
+  backdrop-filter:blur(8px);
+}
+.form-card{padding:26px 24px 20px;text-align:center}
+.form-card h2{font-size:1.6rem;font-weight:700;margin-bottom:8px}
+.form-card p{color:var(--muted);font-size:1rem;margin-bottom:18px}
+.form-card form{display:grid;gap:14px}
+.form-card .btn{width:100%;font-size:1.05rem;line-height:1.2;padding:16px}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.85rem;color:var(--muted);margin-top:4px}
+.secure svg{width:16px;height:16px}
+
+/* ---------- Section titles ---------- */
+.s-title{text-align:center;font-weight:800;font-size:clamp(1.5rem,3vw,1.9rem);line-height:1.2}
+.s-sub{text-align:center;color:var(--muted);margin-top:4px}
+
+/* ---------- Programação ---------- */
+.schedule{padding:22px 0 10px}
+.sched-wrap{position:relative;margin-top:16px}
+.sched{display:grid;grid-template-columns:200px 200px 1fr;align-items:center;padding:20px 24px;padding-right:320px}
+.sched > div{text-align:center;padding:0 14px}
+.sched > div + div{border-left:1px solid rgba(255,255,255,.3)}
+.sched svg{width:34px;height:34px;color:#c4b5fd;margin:0 auto 6px}
+.sched b{display:block;font-size:1.15rem}
+.sched small{color:var(--muted)}
+.sched .theme{text-align:left;padding-left:30px}
+.chip{display:inline-block;border:1.5px solid var(--violet);border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:700;margin-bottom:8px}
+.sched .theme h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+.laptop{position:absolute;right:-30px;top:50%;transform:translateY(-56%);width:300px;height:auto;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(124,58,237,.45))}
+
+/* ---------- Benefícios ---------- */
+.benefits{padding:22px 0 16px}
+.ben-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:18px;max-width:960px;margin-inline:auto}
+.ben{display:flex;gap:24px;align-items:center;padding:18px 26px}
+.ben .ico{
+  width:74px;height:62px;flex:none;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#5b21b6,#3b1a8a);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 18px rgba(124,58,237,.45)
+}
+.ben .ico svg{width:38px;height:38px;color:#e9d5ff}
+.ben h3{font-size:1.25rem;font-weight:700;margin-bottom:4px}
+.ben p{color:#dcdaf0;font-size:.95rem;line-height:1.3}
+
+/* ---------- Expert ---------- */
+.expert{padding:26px 0}
+.exp-grid{display:grid;grid-template-columns:250px 1fr;gap:60px;align-items:center;max-width:900px;margin:0 auto}
+.exp-photo img{width:100%;height:auto;filter:drop-shadow(0 0 22px rgba(124,58,237,.45))}
+.kicker{color:#e879f9;font-weight:700;font-size:.85rem;letter-spacing:.5px;text-transform:uppercase}
+.expert h2{font-size:2rem;font-weight:800;line-height:1.1;margin:2px 0 4px}
+.expert .role{color:#e6e4f5;margin-bottom:10px}
+.expert .bio{border-left:3px solid var(--magenta);padding-left:22px;color:#dcdaf0;font-size:.98rem;line-height:1.35}
+.expert .bio p + p{margin-top:8px}
+
+/* ---------- Por que participar ---------- */
+.why{padding:24px 0}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px}
+.why-item{text-align:center;padding:0 16px;font-size:.95rem;line-height:1.3}
+.why-item + .why-item{border-left:1px solid rgba(255,255,255,.3)}
+.why-item svg{width:40px;height:40px;color:#c084fc;margin:0 auto 6px}
+.why-item b{display:block;font-weight:700}
+.why-item span{color:#dcdaf0}
+
+/* ---------- CTA final ---------- */
+.cta{padding:16px 0 30px}
+.cta-box{
+  position:relative;overflow:hidden;display:grid;grid-template-columns:330px 1fr;align-items:center;gap:40px;padding:34px 46px;
+  background:linear-gradient(120deg,rgba(40,20,110,.85),rgba(76,29,149,.55) 60%,rgba(30,20,90,.8));
+}
+.cta-box::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;
+  background:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 10px,rgba(168,85,247,.10) 11px 12px);pointer-events:none
+}
+.cta-logo{display:flex;justify-content:center;border-right:2px solid rgba(255,255,255,.35);padding-right:30px}
+.cta h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;line-height:1.1}
+.cta p{margin:10px 0 18px;color:#ecebf8;font-size:1.05rem}
+.cta form{display:grid;grid-template-columns:1fr auto;gap:16px;position:relative;z-index:1}
+.cta-feats{display:flex;flex-wrap:wrap;gap:0;margin-top:16px;position:relative;z-index:1}
+.cta-feats div{display:flex;align-items:center;gap:10px;padding:0 26px;font-size:.95rem}
+.cta-feats div + div{border-left:1px solid rgba(255,255,255,.35)}
+.cta-feats svg{width:26px;height:26px;color:#c084fc}
+
+/* ---------- Footer ---------- */
+footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
+.foot{display:flex;align-items:center;gap:40px;flex-wrap:wrap;font-size:.85rem;color:#dcdaf0}
+.foot .links{display:flex;gap:0;border-left:2px solid rgba(59,130,246,.6);padding-left:40px}
+.foot .links a{text-decoration:none;padding:0 26px}
+.foot .links a:first-child{padding-left:0}
+.foot .links a + a{border-left:1px solid rgba(255,255,255,.35)}
+.foot .links a:hover{color:#fff;text-decoration:underline}
+.foot .copy{margin-left:auto}
+
+/* Hero desktop: foto maior, subindo até a faixa do logo */
+@media (min-width:1101px){
+  .hero .container{max-width:1240px}
+  .hero-photo{align-self:stretch;min-height:440px}
+  .hero-photo img{position:absolute;left:50%;bottom:-26px;width:470px;max-width:none;transform:translateX(-50%)}
+  .meta div{padding:0 10px;font-size:.85rem}
+  .meta svg{width:26px;height:26px}
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .hero-copy{grid-column:1 / -1}
+  .hero-photo img{width:115%;max-width:none;margin-left:-7.5%}
+}
+@media (max-width:1024px){
+  .hero-copy{grid-column:1 / -1}
+  .sched{padding-right:24px}
+  .laptop{display:none}
+  .cta-box{grid-template-columns:1fr;gap:20px;text-align:center}
+  .cta-logo{border-right:0;padding-right:0}
+  .cta-feats{justify-content:center}
+}
+@media (max-width:760px){
+  .container{padding:0 16px}
+  .topbar{justify-content:center}
+  .brand{flex-direction:column;gap:10px;text-align:center}
+  .brand .tag{border-left:0;padding-left:0}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{text-align:left}
+  .hero-photo{max-width:320px;margin:0 auto;order:3}
+  .hero-photo img{width:100%;margin-left:0}
+  .form-card{order:2}
+  .meta{gap:12px}
+  .meta div{border-left:0;padding:0 14px 0 0}
+  .sched{grid-template-columns:1fr 1fr;row-gap:18px;padding:20px 14px}
+  .sched > div{padding:0 8px}
+  .sched b{font-size:1rem;white-space:nowrap}
+  .sched .theme{grid-column:1 / -1;border-left:0 !important;border-top:1px solid rgba(255,255,255,.3);padding:16px 0 0;text-align:center}
+  .ben-grid{grid-template-columns:1fr;gap:16px}
+  .ben{padding:16px;gap:16px}
+  .exp-grid{grid-template-columns:1fr;gap:20px;text-align:center}
+  .exp-photo{max-width:240px;margin:0 auto}
+  .expert .bio{border-left:0;padding-left:0}
+  .why-grid{grid-template-columns:1fr 1fr;row-gap:22px}
+  .why-item:nth-child(3){border-left:0}
+  .cta-box{padding:28px 18px}
+  .cta form{grid-template-columns:1fr}
+  .cta-feats div{padding:0 12px;font-size:.85rem}
+  .foot{flex-direction:column;gap:16px;text-align:center}
+  .foot .links{border-left:0;padding-left:0}
+  .foot .copy{margin-left:0}
+}
+/* ---------- Mobile: foto + copy + form na primeira tela ---------- */
+@media (max-width:760px){
+  .hero{padding:8px 0 18px;overflow-x:clip}
+  .topbar{flex-direction:row;justify-content:space-between;align-items:center;gap:8px}
+  .brand{flex-direction:row;gap:10px;text-align:left}
+  .brand .logo{padding:6px 12px}
+  .brand .logo span{font-size:1.02rem}
+  .brand .tag{border-left:1.5px solid rgba(255,255,255,.6);padding-left:10px;font-size:.72rem}
+  .pill-exclusive{width:100%;justify-content:center;padding:4px 10px;font-size:.68rem;gap:8px}
+  .pill-exclusive br{display:none}
+  .pill-exclusive svg{width:16px;height:16px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 42%;grid-template-areas:"badge photo" "title photo" "lead lead" "note note" "meta meta" "form form";column-gap:0;row-gap:6px;margin-top:8px;align-items:start}
+  .hero-copy{display:contents}
+  .badge-live{grid-area:badge;align-self:end;justify-self:start;font-size:.64rem;padding:5px 12px;gap:6px;line-height:1.2;border-radius:14px}
+  .badge-live svg{width:14px;height:14px}
+  .hero h1{grid-area:title;margin:0;align-self:start}
+  .hero h1 span{font-size:7vw;letter-spacing:-.5px}
+  .hero-photo{grid-area:photo;order:0;max-width:none;margin:0 -16px 0 0;align-self:end}
+  .hero-photo img{width:100%;margin:0;transform:none}
+  .hero .lead{grid-area:lead;font-size:.88rem;line-height:1.38}
+  .hero .note{grid-area:note;margin-top:0;font-size:.8rem;padding-left:10px;line-height:1.35}
+  .meta{grid-area:meta;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2px}
+  .meta div{flex-direction:column;align-items:center;text-align:center;gap:3px;padding:0 4px;border-left:1px solid rgba(255,255,255,.25);font-size:.72rem;white-space:normal}
+  .meta div:first-child{border-left:0;padding-left:4px}
+  .meta svg{width:20px;height:20px}
+  .meta small{font-size:.62rem}
+  .form-card{grid-area:form;order:0;padding:14px 14px 10px}
+  .form-card h2{font-size:1.15rem;margin-bottom:4px}
+  .form-card p{font-size:.8rem;margin-bottom:10px;line-height:1.35}
+  .form-card form{gap:8px}
+  .form-card .field{height:44px}
+  .form-card .btn{font-size:clamp(.72rem,3.4vw,.85rem);padding:13px 10px;gap:8px;white-space:nowrap;letter-spacing:0}
+  .form-card .form-msg{margin-top:0;min-height:0}
+  .secure{font-size:.72rem;margin-top:4px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2M15 17.5h2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c1.8.7 3 2.5 3.5 5.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
+    <symbol id="i-play-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="#0b1030"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.3c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.4-1.4.6-2.2.4-2.6-.6-4.6-2.6-5.2-5.2-.2-.8 0-1.5.4-2.2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.5"/><circle cx="11" cy="13" r="1.2" fill="currentColor"/><path d="m11 13 9-9M16.5 4H20v3.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V15M9 20v-7M14 20v-5M19 20V9"/><path d="m4 11 5-4 4 3 7-6M16 4h4v4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5l1.6 2.3 2.7-.7.6 2.7 2.6 1-.8 2.7 1.8 2.1-2.1 1.8.4 2.8-2.8.3-1.2 2.5-2.6-1.2-2.4 1.5-1.4-2.4-2.8-.2.2-2.8-2.2-1.7 1.6-2.3-.8-2.7 2.7-.9.5-2.8 2.7.6z" stroke-linejoin="round"/></symbol>
+    <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8 8.5a5 5 0 0 0 0 7M16 8.5a5 5 0 0 1 0 7M5 5.5a9 9 0 0 0 0 13M19 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 12 12 3h8v8l-9 9z" transform="rotate(-10 12 12)"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="topo">
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-label="Empresa Inteligente"><span>EMPRESA</span><span>INTELIGENTE</span></div>
+        <div class="tag">Uma nova forma<br>de gerir sua empresa.</div>
+      </div>
+      <div class="pill-exclusive">
+        <svg><use href="#i-users"/></svg>
+        <span>Evento Exclusivo para <br>Empresários e Gestores</span>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="badge-live"><svg><use href="#i-play-c"/></svg><span>Webinário ao vivo <span class="nw">e <b>gratuito</b></span></span></span>
+        <h1><span>EMPRESA</span><span>INTELIGENTE</span></h1>
+        <p class="lead">Descubra como ter mais controle e eficiência na gestão da sua empresa criando sistemas <strong>personalizados com Inteligência Artificial.</strong></p>
+        <p class="note">Mesmo que você não saiba programar ou nunca tenha usado Inteligência Artificial.</p>
+        <div class="meta">
+          <div><svg><use href="#i-cal"/></svg><span><b>17 de dezembro</b>(quinta-feira)</span></div>
+          <div><svg><use href="#i-clock"/></svg><span><b>20h</b><small>(horário de Brasília)</small></span></div>
+          <div><svg><use href="#i-laptop"/></svg><span><b>100% Online</b>e Gratuito</span></div>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img src="assets/hero.webp" alt="Rafael Martins, especialista do webinário" width="717" height="724">
+      </div>
+
+      <div class="card form-card" id="inscricao">
+        <h2>Garanta sua vaga gratuita</h2>
+        <p>Inscreva-se para participar do webinário e receba todas as informações por e-mail.</p>
+        <form class="lead-form" novalidate>
+          <label class="field">
+            <svg><use href="#i-mail"/></svg>
+            <input type="email" name="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required aria-label="E-mail">
+          </label>
+          <button class="btn" type="submit">Quero participar gratuitamente <svg><use href="#i-arrow"/></svg></button>
+          <div class="form-msg" role="status" aria-live="polite"></div>
+        </form>
+        <div class="secure"><svg><use href="#i-lock"/></svg>Seus dados estão seguros.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= PROGRAMAÇÃO ================= -->
+<section class="schedule">
+  <div class="container">
+    <h2 class="s-title">Programação <span class="accent">do Evento</span></h2>
+    <p class="s-sub">Reserve essa data na sua agenda e participe da aula ao vivo.</p>
+
+    <div class="sched-wrap">
+      <div class="card sched">
+        <div><svg><use href="#i-cal"/></svg><b>17 de dezembro</b><small>(quinta-feira)</small></div>
+        <div><svg><use href="#i-clock"/></svg><b>20h</b><small>(horário de Brasília)</small></div>
+        <div class="theme">
+          <span class="chip">Tema da Aula</span>
+          <h3>Como a Inteligência Artificial pode transformar a gestão da sua empresa</h3>
+        </div>
+      </div>
+      <img class="laptop" src="assets/laptop.webp" alt="" width="788" height="612">
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFÍCIOS ================= -->
+<section class="benefits">
+  <div class="container">
+    <h2 class="s-title">O que você vai receber <span class="accent">ao se inscrever</span></h2>
+    <div class="ben-grid">
+      <article class="card ben">
+        <div class="ico"><svg><use href="#i-play"/></svg></div>
+        <div>
+          <h3>Aula exclusiva</h3>
+          <p>Uma aula prática e direta, onde você vai conhecer uma nova forma de organizar, integrar e controlar sua empresa com Inteligência Artificial.</p>
+        </div>
+      </article>
+      <article class="card ben">
+        <div class="ico"><svg><use href="#i-wa"/></svg></div>
+        <div>
+          <h3>Grupo no WhatsApp</h3>
+          <p>Acesso a um grupo exclusivo, onde você receberá todas as orientações, materiais e informações de acesso do evento.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERT ================= -->
+<section class="expert">
+  <div class="container">
+    <div class="exp-grid">
+      <div class="exp-photo"><img src="assets/expert.webp" alt="Foto de Rafael Martins" width="635" height="575"></div>
+      <div>
+        <span class="kicker">Conheça seu expert</span>
+        <h2>Rafael Martins</h2>
+        <p class="role">CEO e fundador da Tecnova Tecnologia e Inovação</p>
+        <div class="bio">
+          <p>Empresário e especialista no desenvolvimento de soluções tecnológicas, transformação digital e aplicação prática da Inteligência Artificial nos negócios.</p>
+          <p>Há mais de 10 anos cria plataformas e sistemas empresariais para empresas de diferentes segmentos, ajudando empresários e gestores a transformarem problemas reais em soluções que geram controle, eficiência e resultados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= POR QUE PARTICIPAR ================= -->
+<section class="why">
+  <div class="container">
+    <h2 class="s-title">Por que participar do <span class="accent">Empresa Inteligente?</span></h2>
+    <div class="why-grid">
+      <div class="why-item"><svg><use href="#i-target"/></svg><b>Mais controle</b><span>sobre sua operação</span></div>
+      <div class="why-item"><svg><use href="#i-layers"/></svg><b>Processos integrados</b><b>e mais eficientes</b></div>
+      <div class="why-item"><svg><use href="#i-chart"/></svg><b>Redução de custos</b><b>e retrabalho</b></div>
+      <div class="why-item"><svg><use href="#i-gear"/></svg><b>Soluções personalizadas</b><span>para a sua realidade</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="cta">
+  <div class="container">
+    <div class="card cta-box">
+      <div class="cta-logo"><div class="logo lg" aria-label="Empresa Inteligente"><span>EMPRESA</span><span>INTELIGENTE</span></div></div>
+      <div>
+        <h2>Dê o primeiro passo para<br>uma <span class="grad">Empresa Inteligente</span></h2>
+        <p>Inscreva-se gratuitamente e participe do nosso webinário exclusivo.</p>
+        <form class="lead-form" novalidate>
+          <label class="field">
+            <svg><use href="#i-mail"/></svg>
+            <input type="email" name="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required aria-label="E-mail">
+          </label>
+          <button class="btn" type="submit">Garantir minha vaga <svg><use href="#i-arrow"/></svg></button>
+          <div class="form-msg" role="status" aria-live="polite" style="grid-column:1/-1;margin-top:-8px"></div>
+        </form>
+        <div class="cta-feats">
+          <div><svg><use href="#i-laptop"/></svg>100% online</div>
+          <div><svg><use href="#i-live"/></svg>Ao vivo</div>
+          <div><svg><use href="#i-tag"/></svg>Gratuito</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container foot">
+    <div class="logo sm" aria-label="Empresa Inteligente"><span>EMPRESA</span><span>INTELIGENTE</span></div>
+    <nav class="links">
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Termos de Uso</a>
+    </nav>
+    <p class="copy">© 2026 Empresa Inteligente. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== CONFIGURAÇÃO DA CAPTURA =====
+   FORM_ENDPOINT: URL que recebe o POST (webhook do RD Station, ActiveCampaign, Make, Zapier, n8n, planilha etc.)
+   THANK_YOU_URL: página de obrigado / link do grupo de WhatsApp (deixe vazio para só mostrar a mensagem). */
+const FORM_ENDPOINT = "";
+const THANK_YOU_URL = "obrigado/";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+document.querySelectorAll('.lead-form').forEach(form => {
+  const input = form.querySelector('input[type=email]');
+  const field = form.querySelector('.field');
+  const msg = form.querySelector('.form-msg');
+  const btn = form.querySelector('button');
+
+  input.addEventListener('input', () => { field.classList.remove('error'); msg.textContent = ''; });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!EMAIL_RE.test(email)) {
+      field.classList.add('error');
+      msg.className = 'form-msg err';
+      msg.textContent = 'Digite um e-mail válido para garantir sua vaga.';
+      input.focus();
+      return;
+    }
+    btn.disabled = true;
+    const original = btn.innerHTML;
+    btn.textContent = 'Enviando...';
+
+    const params = new URLSearchParams(location.search);
+    const payload = {
+      email,
+      origem: 'landing-empresa-inteligente',
+      utm_source: params.get('utm_source') || '',
+      utm_medium: params.get('utm_medium') || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      data: new Date().toISOString()
+    };
+
+    try {
+      if (FORM_ENDPOINT) {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+      }
+      if (window.fbq) fbq('track', 'Lead');
+      if (THANK_YOU_URL) { location.href = THANK_YOU_URL + location.search; return; }
+      msg.className = 'form-msg ok';
+      msg.textContent = 'Inscrição confirmada! Verifique seu e-mail para os próximos passos.';
+      form.reset();
+    } catch (err) {
+      msg.className = 'form-msg err';
+      msg.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = original;
+    }
+  });
+});
+</script>
+</body>
+</html>
