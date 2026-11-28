@@ -129,12 +129,6 @@ section{position:relative}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:26px}
 .brand .tag{border-left:2px solid rgba(255,255,255,.7);padding-left:18px;font-size:.95rem;color:#e6e6f5;line-height:1.3}
-.pill-exclusive{
-  display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;
-  border:1.5px solid var(--card-border);background:rgba(30,20,80,.55);font-weight:600;font-size:.95rem;line-height:1.25;
-  box-shadow:0 0 22px rgba(124,58,237,.3)
-}
-.pill-exclusive svg{width:28px;height:28px;color:#c4b5fd}
 
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px 330px;column-gap:24px;gap:20px;align-items:center;margin-top:18px}
 .badge-live{
@@ -310,33 +304,30 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
   .foot .links{border-left:0;padding-left:0}
   .foot .copy{margin-left:0}
 }
-/* ---------- Mobile: foto + copy + form na primeira tela ---------- */
+/* ---------- Mobile: foto → logo → tag → headline → sub headline → restante ---------- */
 @media (max-width:760px){
-  .hero{padding:8px 0 18px;overflow-x:clip}
-  .topbar{flex-direction:row;justify-content:space-between;align-items:center;gap:8px}
-  .brand{flex-direction:row;gap:10px;text-align:left}
+  .hero{padding:4px 0 18px;overflow-x:clip}
+  .hero .container{display:grid;grid-template-columns:minmax(0,1fr);row-gap:5px;justify-items:center;text-align:center;
+    grid-template-areas:"photo" "brand" "badge" "title" "lead" "note" "meta" "form"}
+  .topbar,.hero-grid,.hero-copy{display:contents}
+  .hero-photo{grid-area:photo;order:0;width:min(42vw,175px);max-width:none;margin:0}
+  .hero-photo img{width:100%;margin:0;transform:none}
+  .brand{grid-area:brand;flex-direction:row;gap:10px;text-align:left;margin-top:-4px}
   .brand .logo{padding:6px 12px}
   .brand .logo span{font-size:1.02rem}
   .brand .tag{border-left:1.5px solid rgba(255,255,255,.6);padding-left:10px;font-size:.72rem}
-  .pill-exclusive{width:100%;justify-content:center;padding:4px 10px;font-size:.68rem;gap:8px}
-  .pill-exclusive br{display:none}
-  .pill-exclusive svg{width:16px;height:16px}
-  .hero-grid{grid-template-columns:minmax(0,1fr) 42%;grid-template-areas:"badge photo" "title photo" "lead lead" "note note" "meta meta" "form form";column-gap:0;row-gap:6px;margin-top:8px;align-items:start}
-  .hero-copy{display:contents}
-  .badge-live{grid-area:badge;align-self:end;justify-self:start;font-size:.64rem;padding:5px 12px;gap:6px;line-height:1.2;border-radius:14px}
+  .badge-live{grid-area:badge;font-size:.66rem;padding:5px 12px;gap:6px;line-height:1.2}
   .badge-live svg{width:14px;height:14px}
-  .hero h1{grid-area:title;margin:0;align-self:start}
-  .hero h1 span{font-size:7vw;letter-spacing:-.5px}
-  .hero-photo{grid-area:photo;order:0;max-width:none;margin:0 -16px 0 0;align-self:end}
-  .hero-photo img{width:100%;margin:0;transform:none}
+  .hero h1{grid-area:title;margin:0}
+  .hero h1 span{font-size:7.8vw;letter-spacing:-.5px}
   .hero .lead{grid-area:lead;font-size:.88rem;line-height:1.38}
-  .hero .note{grid-area:note;margin-top:0;font-size:.8rem;padding-left:10px;line-height:1.35}
-  .meta{grid-area:meta;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2px}
+  .hero .note{grid-area:note;margin-top:0;font-size:.8rem;border-left:0;padding-left:0;line-height:1.35;color:var(--muted)}
+  .meta{grid-area:meta;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2px}
   .meta div{flex-direction:column;align-items:center;text-align:center;gap:3px;padding:0 4px;border-left:1px solid rgba(255,255,255,.25);font-size:.72rem;white-space:normal}
   .meta div:first-child{border-left:0;padding-left:4px}
   .meta svg{width:20px;height:20px}
   .meta small{font-size:.62rem}
-  .form-card{grid-area:form;order:0;padding:14px 14px 10px}
+  .form-card{grid-area:form;order:0;width:100%;padding:14px 14px 10px}
   .form-card h2{font-size:1.15rem;margin-bottom:4px}
   .form-card p{font-size:.8rem;margin-bottom:10px;line-height:1.35}
   .form-card form{gap:8px}
@@ -378,10 +369,6 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
       <div class="brand">
         <div class="logo" aria-label="Sua Empresa Inteligente"><span>SUA EMPRESA</span><span>INTELIGENTE</span></div>
         <div class="tag">Uma nova forma<br>de gerir sua empresa.</div>
-      </div>
-      <div class="pill-exclusive">
-        <svg><use href="#i-users"/></svg>
-        <span>Evento Exclusivo para <br>Empresários e Gestores</span>
       </div>
     </div>
 
