@@ -27,10 +27,24 @@ window.PAGE_CONFIG = {
 };
 </script>
 
+<!-- Ambiente: em develop/local os pixels não disparam, a página não é indexada e aparece uma faixa "Ambiente de teste". -->
+<script>
+window.IS_PRODUCTION = !/(^localhost$|^127\.|develop|staging|-dev\b)/i.test(location.hostname);
+if (!window.IS_PRODUCTION) {
+  var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow';
+  document.head.appendChild(m);
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.createElement('div');
+    b.textContent = 'Ambiente de teste (develop)';
+    b.setAttribute('style', 'position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;background:#f59e0b;color:#1a1000;font:700 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none');
+    document.body.appendChild(b);
+  });
+}
+</script>
 <!-- Pixel do Facebook + Google Ads (só carregam quando os IDs estão preenchidos) -->
 <script>
 (function (c) {
-  if (c.FB_PIXEL_ID) {
+  if (c.FB_PIXEL_ID && window.IS_PRODUCTION) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -40,7 +54,7 @@ window.PAGE_CONFIG = {
     fbq('track', 'PageView');
     fbq('track', 'Lead');                       /* inscrição concluída */
   }
-  if (c.GOOGLE_ADS_ID) {
+  if (c.GOOGLE_ADS_ID && window.IS_PRODUCTION) {
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.GOOGLE_ADS_ID;

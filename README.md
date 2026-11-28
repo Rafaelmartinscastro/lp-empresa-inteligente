@@ -11,9 +11,24 @@ npm install
 npm start
 ```
 
+## Ambientes
+
+| Ambiente | Branch | Uso |
+|---|---|---|
+| production | `main` | site no ar, com pixels ativos |
+| develop | `develop` | testes; pixels desligados, página não indexada, faixa "Ambiente de teste" |
+
+Fluxo: alterações entram em `develop` → conferir no ambiente develop → merge de `develop` em `main` → produção atualiza.
+
+O ambiente é detectado pelo domínio: qualquer domínio com `develop`, `staging` ou `-dev`, além de `localhost`, é tratado como teste.
+
 ## Publicar no Railway
-New Project → Deploy from GitHub repo → escolha este repositório.
-O Railway roda `npm start` e entrega a porta em `$PORT`. Depois, em Settings → Networking, gere um domínio ou conecte o seu.
+1. New Project → Deploy from GitHub repo → este repositório (ambiente `production`, branch `main`).
+2. No seletor de ambientes do projeto → New Environment → `develop`.
+3. No ambiente `develop`, abra o serviço → Settings → Source → Branch: `develop`.
+4. Em cada ambiente: Settings → Networking → Generate Domain.
+
+O Railway roda `npm start` e entrega a porta em `$PORT`.
 
 ## Configurar antes dos anúncios
 - `obrigado/index.html` → `PAGE_CONFIG`: link do grupo de WhatsApp, Pixel do Facebook, Google Ads ID e rótulo de conversão.

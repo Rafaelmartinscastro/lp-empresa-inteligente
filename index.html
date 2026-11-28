@@ -8,11 +8,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<!-- Ambiente: em develop/local os pixels não disparam, a página não é indexada e aparece uma faixa "Ambiente de teste". -->
+<script>
+window.IS_PRODUCTION = !/(^localhost$|^127\.|develop|staging|-dev\b)/i.test(location.hostname);
+if (!window.IS_PRODUCTION) {
+  var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow';
+  document.head.appendChild(m);
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.createElement('div');
+    b.textContent = 'Ambiente de teste (develop)';
+    b.setAttribute('style', 'position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;background:#f59e0b;color:#1a1000;font:700 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none');
+    document.body.appendChild(b);
+  });
+}
+</script>
 <!-- Pixel do Facebook + Google Ads (preencha os IDs; só carregam quando preenchidos) -->
 <script>
 window.TRACKING = { FB_PIXEL_ID: "", GOOGLE_ADS_ID: "" };
 (function (c) {
-  if (c.FB_PIXEL_ID) {
+  if (c.FB_PIXEL_ID && window.IS_PRODUCTION) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -21,7 +35,7 @@ window.TRACKING = { FB_PIXEL_ID: "", GOOGLE_ADS_ID: "" };
     fbq('init', c.FB_PIXEL_ID);
     fbq('track', 'PageView');
   }
-  if (c.GOOGLE_ADS_ID) {
+  if (c.GOOGLE_ADS_ID && window.IS_PRODUCTION) {
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.GOOGLE_ADS_ID;
