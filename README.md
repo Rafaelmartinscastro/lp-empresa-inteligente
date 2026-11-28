@@ -2,8 +2,10 @@
 
 | Página | Arquivo | URL |
 |---|---|---|
-| Captura (home) | `index.html` | `/` |
-| Obrigado | `obrigado/index.html` | `/obrigado/` |
+| Captura (home) | `public/index.html` | `/` |
+| Obrigado | `public/obrigado/index.html` | `/obrigado/` |
+
+Só a pasta `public/` é publicada.
 
 ## Rodar localmente
 ```bash
@@ -18,7 +20,7 @@ npm start
 | production | `main` | site no ar, com pixels ativos |
 | develop | `develop` | testes; pixels desligados, página não indexada, faixa "Ambiente de teste" |
 
-Fluxo: alterações entram em `develop` → conferir no ambiente develop → merge de `develop` em `main` → produção atualiza.
+Fluxo: alterações entram em `develop` → conferir no ambiente develop → com aprovação do dono, merge de `develop` em `main` → produção atualiza. Detalhes em `CLAUDE.md`.
 
 O ambiente é detectado pelo domínio: qualquer domínio com `develop`, `staging` ou `-dev`, além de `localhost`, é tratado como teste.
 
@@ -31,5 +33,5 @@ O ambiente é detectado pelo domínio: qualquer domínio com `develop`, `staging
 O Railway roda `npm start` e entrega a porta em `$PORT`.
 
 ## Configurar antes dos anúncios
-- `obrigado/index.html` → `PAGE_CONFIG`: link do grupo de WhatsApp, Pixel do Facebook, Google Ads ID e rótulo de conversão.
-- `index.html` → `TRACKING`: Pixel do Facebook e Google Ads ID; `FORM_ENDPOINT` para enviar os e-mails à sua ferramenta.
+- `public/obrigado/index.html` → `PAGE_CONFIG`: link do grupo de WhatsApp, Pixel do Facebook, Google Ads ID e rótulo de conversão.
+- `public/index.html` → `TRACKING`: Pixel do Facebook e Google Ads ID; `FORM_ENDPOINT` para enviar os e-mails à sua ferramenta.
