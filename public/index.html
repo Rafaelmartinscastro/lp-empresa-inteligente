@@ -125,12 +125,19 @@ section{position:relative}
 .form-msg.ok{color:#86efac}
 
 /* ---------- Hero ---------- */
-.hero{padding:22px 0 26px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero{padding:22px 0 26px;overflow-x:clip}
+/* logo grande no lugar do título (tablet e computador) */
+@media (min-width:761px){
+  .hero-copy .brand{flex-direction:column;align-items:flex-start;gap:10px;margin:18px 0 18px}
+  .hero-copy .brand .logo{padding:12px 30px 12px 24px}
+  .hero-copy .brand .logo span{font-size:clamp(2.2rem,3.6vw,2.9rem)}
+  .hero-copy .brand .tag{border-left:3px solid var(--violet);padding-left:12px;font-size:1rem}
+  .hero-copy .brand .tag br{display:none}
+}
 .brand{display:flex;align-items:center;gap:26px}
 .brand .tag{border-left:2px solid rgba(255,255,255,.7);padding-left:18px;font-size:.95rem;color:#e6e6f5;line-height:1.3}
 
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px 330px;column-gap:24px;gap:20px;align-items:center;margin-top:18px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px 330px;column-gap:24px;gap:20px;align-items:center}
 .badge-live{
   display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border-radius:999px;
   border:1.5px solid var(--blue);background:rgba(30,40,110,.4);font-weight:700;font-size:.92rem;text-transform:uppercase;
@@ -139,9 +146,8 @@ section{position:relative}
 .badge-live svg{width:20px;height:20px;color:#60a5fa}
 .badge-live b{color:var(--violet)}
 .nw{white-space:nowrap}
-.hero h1{font-weight:900;font-style:italic;line-height:.92;margin:16px 0 14px;letter-spacing:-1px}
-.hero h1 span{display:block;font-size:clamp(2.6rem,5.6vw,4rem)}
-.hero h1 span:last-child{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(168,85,247,.35))}
+/* título fica no HTML para Google e leitores de tela; na tela quem aparece é a logo */
+.hero h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .hero .lead{font-size:1.12rem;color:#eceaf8}
 .hero .lead strong{font-weight:800;color:#fff}
 .hero .note{border-left:3px solid var(--magenta);padding-left:16px;margin-top:12px;color:#e2e0f2;font-size:1.02rem}
@@ -178,7 +184,7 @@ section{position:relative}
 .s-sub{text-align:center;color:var(--muted);margin-top:4px}
 
 /* ---------- Programação ---------- */
-.schedule{padding:22px 0 10px}
+.schedule{padding:22px 0 10px;overflow-x:clip}
 .sched-wrap{position:relative;margin-top:16px}
 .sched{display:grid;grid-template-columns:200px 200px 1fr;align-items:center;padding:20px 24px;padding-right:320px}
 .sched > div{text-align:center;padding:0 14px}
@@ -254,6 +260,7 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
 /* Hero desktop: foto maior, subindo até a faixa do logo */
 @media (min-width:1101px){
   .hero .container{max-width:1240px}
+  .hero{padding-top:56px}
   .hero-photo{align-self:stretch;min-height:440px}
   .hero-photo img{position:absolute;left:50%;bottom:-26px;width:470px;max-width:none;transform:translateX(-50%)}
   .meta div{padding:0 10px;font-size:.85rem}
@@ -276,7 +283,6 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
 }
 @media (max-width:760px){
   .container{padding:0 16px}
-  .topbar{justify-content:center}
   .brand{flex-direction:column;gap:10px;text-align:center}
   .brand .tag{border-left:0;padding-left:0}
   .hero-grid{grid-template-columns:1fr}
@@ -309,7 +315,7 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
   .hero{padding:4px 0 18px;overflow-x:clip}
   .hero .container{display:grid;grid-template-columns:minmax(0,1fr);row-gap:0;justify-items:center;text-align:center;
     grid-template-areas:"photo" "brand" "badge" "lead" "note" "meta" "form"}
-  .topbar,.hero-grid,.hero-copy{display:contents}
+  .hero-grid,.hero-copy{display:contents}
   .hero-photo{grid-area:photo;order:0;width:min(49vw,220px);max-width:none;margin:0}
   .hero-photo img{width:100%;margin:0;transform:none}
   .brand{grid-area:brand;flex-direction:row;gap:10px;text-align:left;margin-top:-4px}
@@ -318,8 +324,6 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
   .brand .tag{border-left:1.5px solid rgba(255,255,255,.6);padding-left:10px;font-size:clamp(.64rem,3vw,.72rem);white-space:nowrap}
   .badge-live{grid-area:badge;margin-top:10px;font-size:.66rem;padding:5px 12px;gap:6px;line-height:1.2}
   .badge-live svg{width:14px;height:14px}
-  /* título redundante com a logo: some da tela, mas continua no HTML para Google e leitores de tela */
-  .hero h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .hero .lead{grid-area:lead;margin-top:14px;font-size:.88rem;line-height:1.4}
   .hero .note{grid-area:note;margin-top:8px;font-size:.8rem;border-left:0;padding-left:0;line-height:1.35;color:var(--muted)}
   .meta{grid-area:meta;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:16px}
@@ -369,17 +373,14 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
 <!-- ================= HERO ================= -->
 <section class="hero" id="topo">
   <div class="container">
-    <div class="topbar">
-      <div class="brand">
-        <div class="logo" aria-label="Sua Empresa Inteligente"><span>SUA EMPRESA</span><span>INTELIGENTE</span></div>
-        <div class="tag">Uma nova forma<br>de gerir sua empresa.</div>
-      </div>
-    </div>
-
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="badge-live"><svg><use href="#i-play-c"/></svg><span>Webinário ao vivo <span class="nw">e <b>gratuito</b></span></span></span>
-        <h1><span>EMPRESA</span><span>INTELIGENTE</span></h1>
+        <h1>Sua Empresa Inteligente: webinário ao vivo e gratuito</h1>
+        <div class="brand">
+          <div class="logo" aria-label="Sua Empresa Inteligente"><span>SUA EMPRESA</span><span>INTELIGENTE</span></div>
+          <div class="tag">Uma nova forma <br>de gerir sua empresa.</div>
+        </div>
         <p class="lead">Descubra como ter mais controle e eficiência na gestão da sua empresa criando sistemas <strong>personalizados com Inteligência Artificial.</strong></p>
         <p class="note">Mesmo que você não saiba programar ou nunca tenha usado Inteligência Artificial.</p>
         <div class="meta">
