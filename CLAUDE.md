@@ -1,6 +1,6 @@
 # Site Empresa Inteligente — instruções para o Claude
 
-Site estático do webinário Empresa Inteligente, publicado no Railway (projeto "zucchini-smile").
+Site estático do webinário Empresa Inteligente, publicado no Railway (o nome do projeto no Railway pode mudar; não dependa dele).
 Converse com o dono do projeto em português.
 
 ## Estrutura
@@ -54,5 +54,5 @@ O Railway registra os deploys no GitHub (repositório público):
 curl -s https://api.github.com/repos/Rafaelmartinscastro/lp-empresa-inteligente/deployments
 curl -s https://api.github.com/repos/Rafaelmartinscastro/lp-empresa-inteligente/deployments/<ID>/statuses
 ```
-O ambiente aparece como `zucchini-smile / develop` ou `zucchini-smile / production`; confira se o `sha` é o do seu commit e se o status chegou a `success` (leva ~1–2 min).
+O campo `environment` vem como `<nome do projeto> / develop` ou `<nome do projeto> / production`: identifique o ambiente pelo final (`/ develop`, `/ production`), nunca pelo nome do projeto. Confira se o `sha` é o do seu commit e se o status chegou a `success` (leva ~1–2 min).
 Os domínios `*.up.railway.app` podem estar bloqueados pela rede da sessão; se precisar abrir o site, peça os endereços ao dono.
