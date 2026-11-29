@@ -536,6 +536,10 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
 const HOTMART_SEND_URL = "https://handler.send.hotmart.com/subscription/jruke9r?hotfeature=53";
 const HOTMART_HONEYPOT = "b_jruke9r";
 const THANK_YOU_URL = "obrigado/";
+/* LEAD_SOURCE: identifica esta página nos relatórios ("trafego" = home, anúncios; "organico" = /organico/).
+   DEFAULT_UTM_SOURCE: utm_source enviado ao Hotmart quando o link não tiver um (vazio = não envia). */
+const LEAD_SOURCE = "trafego";
+const DEFAULT_UTM_SOURCE = "";
 
 /* Envia o e-mail ao Hotmart Send exatamente como o formulário original (POST de formulário com email +
    campo anti-robô), repassando os parâmetros da URL da página (UTMs etc.). O envio acontece num iframe
@@ -544,6 +548,7 @@ function sendToHotmart(email) {
   return new Promise(resolve => {
     const url = new URL(HOTMART_SEND_URL);
     new URLSearchParams(location.search).forEach((v, k) => url.searchParams.append(k, v));
+    if (DEFAULT_UTM_SOURCE && !url.searchParams.has('utm_source')) url.searchParams.set('utm_source', DEFAULT_UTM_SOURCE);
     const target = 'hotmart_send_' + Date.now();
     const frame = document.createElement('iframe');
     frame.name = target; frame.hidden = true; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true');
@@ -590,7 +595,7 @@ document.querySelectorAll('.lead-form').forEach(form => {
       await sendToHotmart(email);
       /* evento Lead no Pixel da Meta a cada inscrição enviada; pequena espera para o evento sair antes de trocar de página */
       if (window.fbq) {
-        fbq('track', 'Lead');
+        fbq('track', 'Lead', { content_name: LEAD_SOURCE });
         await new Promise(resolve => setTimeout(resolve, 400));
       }
       if (THANK_YOU_URL) { location.href = THANK_YOU_URL + location.search; return; }

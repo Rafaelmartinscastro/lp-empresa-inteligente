@@ -7,16 +7,26 @@ Converse com o dono do projeto em português.
 
 | Página | Arquivo | URL |
 |---|---|---|
-| Captura (home) | `public/index.html` | `/` |
+| Captura — tráfego pago (home) | `public/index.html` | `/` |
+| Captura — orgânico | `public/organico/index.html` | `/organico/` |
 | Obrigado | `public/obrigado/index.html` | `/obrigado/` |
 | Imagens | `public/assets/` | `/assets/...` |
 
 Só a pasta `public/` vai ao ar (`serve.json` → `"public": "public"`). Nunca coloque arquivos internos dentro de `public/`.
 
+**As duas páginas de captura são cópias.** Toda alteração de layout, texto, data, imagens ou formulário pedida para "a página de captura" vale para as duas (`public/index.html` e `public/organico/index.html`), salvo se o dono disser o contrário. As únicas diferenças permitidas entre elas são:
+- caminhos relativos: na orgânica `../assets/` e `THANK_YOU_URL = "../obrigado/"`;
+- `LEAD_SOURCE` (`"trafego"` / `"organico"`) e `DEFAULT_UTM_SOURCE` (`""` / `"organico"`);
+- o comentário que identifica a página orgânica.
+Confira depois de cada alteração (a saída deve mostrar só essas linhas):
+```bash
+diff <(sed 's#\.\./assets/#assets/#g' public/organico/index.html) public/index.html
+```
+
 Configurações que o dono pode pedir para trocar:
 - `public/obrigado/index.html` → `PAGE_CONFIG`: link do grupo de WhatsApp, Pixel do Facebook, Google Ads ID, rótulo de conversão, data/hora do webinário (`WEBINAR_START`, horário de Brasília `-03:00`).
-- `public/index.html` → `TRACKING` (pixels), `HOTMART_SEND_URL`/`HOTMART_HONEYPOT` (formulário do Hotmart Send que recebe os leads), `THANK_YOU_URL`.
-- Pixel da Meta: `3215295012195052` (nas duas páginas). PageView nas duas; Lead dispara no envio do formulário da home, depois do envio ao Hotmart (não na página de obrigado, para não contar em dobro).
+- `public/index.html` e `public/organico/index.html` → `TRACKING` (pixels), `HOTMART_SEND_URL`/`HOTMART_HONEYPOT` (formulário do Hotmart Send que recebe os leads; o mesmo nas duas), `THANK_YOU_URL`.
+- Pixel da Meta: `3215295012195052` (nas duas páginas). PageView nas duas; Lead dispara no envio do formulário das páginas de captura, depois do envio ao Hotmart, com `content_name` = `trafego` ou `organico` (não na página de obrigado, para não contar em dobro). A orgânica envia `utm_source=organico` ao Hotmart quando o link não traz UTM.
 - Datas e textos do evento aparecem nas duas páginas: ao trocar a data, troque em todos os lugares (topo, Programação, descrição/meta, contador).
 
 ## Ambientes

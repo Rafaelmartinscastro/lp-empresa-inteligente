@@ -2,7 +2,8 @@
 
 | Página | Arquivo | URL |
 |---|---|---|
-| Captura (home) | `public/index.html` | `/` |
+| Captura — tráfego pago (home) | `public/index.html` | `/` |
+| Captura — orgânico | `public/organico/index.html` | `/organico/` |
 | Obrigado | `public/obrigado/index.html` | `/obrigado/` |
 
 Só a pasta `public/` é publicada.
