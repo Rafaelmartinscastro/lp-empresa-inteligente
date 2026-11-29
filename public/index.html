@@ -24,7 +24,7 @@ if (!window.IS_PRODUCTION) {
 </script>
 <!-- Pixel do Facebook + Google Ads (preencha os IDs; só carregam quando preenchidos) -->
 <script>
-window.TRACKING = { FB_PIXEL_ID: "", GOOGLE_ADS_ID: "" };
+window.TRACKING = { FB_PIXEL_ID: "3215295012195052", GOOGLE_ADS_ID: "" };
 (function (c) {
   if (c.FB_PIXEL_ID && window.IS_PRODUCTION) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -347,6 +347,8 @@ footer{padding:26px 0 34px;border-top:1px solid rgba(139,92,246,.25)}
 </style>
 </head>
 <body>
+<!-- Meta Pixel (noscript) -->
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3215295012195052&ev=PageView&noscript=1"></noscript>
 
 <!-- SVG icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -577,7 +579,6 @@ document.querySelectorAll('.lead-form').forEach(form => {
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
       }
-      if (window.fbq) fbq('track', 'Lead');
       if (THANK_YOU_URL) { location.href = THANK_YOU_URL + location.search; return; }
       msg.className = 'form-msg ok';
       msg.textContent = 'Inscrição confirmada! Verifique seu e-mail para os próximos passos.';
