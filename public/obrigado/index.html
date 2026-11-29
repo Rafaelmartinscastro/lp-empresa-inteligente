@@ -52,7 +52,7 @@ if (!window.IS_PRODUCTION) {
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', c.FB_PIXEL_ID);
     fbq('track', 'PageView');
-    fbq('track', 'Lead');                       /* inscrição concluída */
+    /* o evento Lead é enviado na página de captura, no envio do formulário */
   }
   if (c.GOOGLE_ADS_ID && window.IS_PRODUCTION) {
     var s = document.createElement('script');

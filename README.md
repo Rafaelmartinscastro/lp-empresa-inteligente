@@ -34,4 +34,4 @@ O Railway roda `npm start` e entrega a porta em `$PORT`.
 
 ## Configurar antes dos anúncios
 - `public/obrigado/index.html` → `PAGE_CONFIG`: link do grupo de WhatsApp, Pixel do Facebook, Google Ads ID e rótulo de conversão.
-- `public/index.html` → `TRACKING`: Pixel do Facebook e Google Ads ID; `FORM_ENDPOINT` para enviar os e-mails à sua ferramenta.
+- `public/index.html` → `TRACKING`: Pixel do Facebook e Google Ads ID; `HOTMART_SEND_URL` é o formulário do Hotmart Send que recebe os e-mails.

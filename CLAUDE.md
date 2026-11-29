@@ -15,7 +15,8 @@ Só a pasta `public/` vai ao ar (`serve.json` → `"public": "public"`). Nunca c
 
 Configurações que o dono pode pedir para trocar:
 - `public/obrigado/index.html` → `PAGE_CONFIG`: link do grupo de WhatsApp, Pixel do Facebook, Google Ads ID, rótulo de conversão, data/hora do webinário (`WEBINAR_START`, horário de Brasília `-03:00`).
-- `public/index.html` → `TRACKING` (pixels), `FORM_ENDPOINT` (envio dos leads), `THANK_YOU_URL`.
+- `public/index.html` → `TRACKING` (pixels), `HOTMART_SEND_URL`/`HOTMART_HONEYPOT` (formulário do Hotmart Send que recebe os leads), `THANK_YOU_URL`.
+- Pixel da Meta: `3215295012195052` (nas duas páginas). PageView nas duas; Lead dispara no envio do formulário da home, depois do envio ao Hotmart (não na página de obrigado, para não contar em dobro).
 - Datas e textos do evento aparecem nas duas páginas: ao trocar a data, troque em todos os lugares (topo, Programação, descrição/meta, contador).
 
 ## Ambientes
