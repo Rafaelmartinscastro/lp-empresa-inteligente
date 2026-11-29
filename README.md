@@ -8,6 +8,8 @@
 
 Só a pasta `public/` é publicada.
 
+A página orgânica é gerada a partir da de tráfego: edite `public/index.html` e rode `python3 scripts/gerar-organico.py`.
+
 ## Rodar localmente
 ```bash
 npm install

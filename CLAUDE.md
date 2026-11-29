@@ -14,18 +14,16 @@ Converse com o dono do projeto em português.
 
 Só a pasta `public/` vai ao ar (`serve.json` → `"public": "public"`). Nunca coloque arquivos internos dentro de `public/`.
 
-**As duas páginas de captura são cópias.** Toda alteração de layout, texto, data, imagens ou formulário pedida para "a página de captura" vale para as duas (`public/index.html` e `public/organico/index.html`), salvo se o dono disser o contrário. As únicas diferenças permitidas entre elas são:
-- caminhos relativos: na orgânica `../assets/` e `THANK_YOU_URL = "../obrigado/"`;
-- `LEAD_SOURCE` (`"trafego"` / `"organico"`) e `DEFAULT_UTM_SOURCE` (`""` / `"organico"`);
-- o comentário que identifica a página orgânica.
-Confira depois de cada alteração (a saída deve mostrar só essas linhas):
-```bash
-diff <(sed 's#\.\./assets/#assets/#g' public/organico/index.html) public/index.html
-```
+**As duas páginas de captura são iguais e a orgânica é gerada a partir da de tráfego.** Toda alteração pedida para "a página de captura" vale para as duas, salvo se o dono disser o contrário:
+1. edite só `public/index.html`;
+2. rode `python3 scripts/gerar-organico.py` para regenerar `public/organico/index.html` (nunca edite a orgânica à mão);
+3. teste as duas.
+As diferenças entre elas ficam na lista `TROCAS` do script: caminhos `../assets/` e `../obrigado/`, `LEAD_SOURCE`, `DEFAULT_UTM_SOURCE` e o formulário do Hotmart Send. Se o script reclamar que não achou um texto, ajuste `TROCAS` junto com a sua alteração.
 
 Configurações que o dono pode pedir para trocar:
 - `public/obrigado/index.html` → `PAGE_CONFIG`: link do grupo de WhatsApp, Pixel do Facebook, Google Ads ID, rótulo de conversão, data/hora do webinário (`WEBINAR_START`, horário de Brasília `-03:00`).
-- `public/index.html` e `public/organico/index.html` → `TRACKING` (pixels), `HOTMART_SEND_URL`/`HOTMART_HONEYPOT` (formulário do Hotmart Send que recebe os leads; o mesmo nas duas), `THANK_YOU_URL`.
+- `public/index.html` → `TRACKING` (pixels), `HOTMART_SEND_URL`/`HOTMART_HONEYPOT`, `THANK_YOU_URL`.
+- Hotmart Send: tráfego → formulário `jruke9r` (honeypot `b_jruke9r`); orgânico → formulário `95uOnWy` (honeypot `b_95uOnWy`, definido no script). Campos enviados: `email` (obrigatório) e `phone` (WhatsApp, opcional; só números com DDI 55, ex. `5511987654321`).
 - Pixel da Meta: `3215295012195052` (nas duas páginas). PageView nas duas; Lead dispara no envio do formulário das páginas de captura, depois do envio ao Hotmart, com `content_name` = `trafego` ou `organico` (não na página de obrigado, para não contar em dobro). A orgânica envia `utm_source=organico` ao Hotmart quando o link não traz UTM.
 - Datas e textos do evento aparecem nas duas páginas: ao trocar a data, troque em todos os lugares (topo, Programação, descrição/meta, contador).
 
